@@ -23,8 +23,8 @@ dependencies = ["pyyaml>=6.0.1"]
 [project.urls]
 Changelog = "https://sopsy.nikaro.net/changelog/"
 Homepage = "https://sopsy.nikaro.net"
-Issues = "https://github.com/nikaro/sopsy/issues"
-Repository = "https://github.com/nikaro/sopsy"
+Issues = "https://todo.sr.ht/~nka/sopsy"
+Repository = "https://git.sr.ht/~nka/sopsy"
 
 [dependency-groups]
 dev = [

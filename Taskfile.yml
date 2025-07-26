@@ -9,8 +9,7 @@ tasks:
     sources:
       - ./pyproject.toml
     generates:
-      - ./requirements.lock
-      - ./requirements-dev.lock
+      - ./uv.lock
     cmd: uv lock --frozen
 
   lock:update:
@@ -21,8 +20,7 @@ tasks:
     desc: Synchronize virtualenv with lockfile
     deps: [lock]
     sources:
-      - ./requirements.lock
-      - ./requirements-dev.lock
+      - ./uv.lock
     cmd: uv sync --frozen
 
   lint:
@@ -36,11 +34,10 @@ tasks:
     deps: [sync]
     sources:
       - ./pyproject.toml
-      - ./requirements.lock
-      - ./requirements-dev.lock
+      - ./uv.lock
       - ./src/**/*.py
       - ./tests/**/*.py
-    cmd: uv run pytest --cov-report=term-missing --cov-report=html --junitxml=junit.xml --override-ini='junit_family=legacy' --cov=sopsy ./tests/
+    cmd: uv run pytest --cov-report=term-missing --cov-report=html --cov=sopsy ./tests/
 
   build:
     desc: Build project
@@ -49,11 +46,30 @@ tasks:
       - ./src/**/*.py
       - ./tests/**/*.py
       - ./pyproject.toml
-      - ./requirements.lock
+      - ./uv.lock
     generates:
       - ./dist/*.whl
       - ./dist/*.tar.gz
     cmd: uv build
+
+  bump:
+    desc: Bump project version
+    deps: [lint, test, build]
+    preconditions:
+      - cz bump --dry-run --changelog
+    cmds:
+      - cz bump --changelog
+
+  publish:
+    desc: Publish project
+    deps: [build]
+    env:
+      UV_PUBLISH_TOKEN:
+        sh: op read "op://Work/PyPI/token"
+    sources:
+      - ./dist/*.whl
+      - ./dist/*.tar.gz
+    cmd: uv publish
 
   gendoc:
     desc: Generate documentation
@@ -62,17 +78,22 @@ tasks:
       - ./docs/**
       - ./mkdocs.yml
       - ./pyproject.toml
-      - ./requirements.lock
-      - ./requirements-dev.lock
+      - ./uv.lock
       - ./src/**/*.py
     cmd: uv run mkdocs build
 
   clean:
     desc: Cleanup workspace
     cmds:
-      - rm -rf ./dist/
-      - rm -rf ./.ruff_cache/
-      - rm -rf ./.pytest_cache/
-      - fd --type directory --no-ignore __pycache__ | xargs --no-run-if-empty rm -rf
-      - rm -rf ./site/
-      - rm -rf ./htmlcov/
+      - rm -rf .coverage
+      - rm -rf .mypy_cache/
+      - rm -rf .pytest_cache/
+      - rm -rf .ropeproject/
+      - rm -rf .ruff_cache/
+      - rm -rf .task/
+      - rm -rf .venv/
+      - rm -rf dist/
+      - rm -rf htmlcov/
+      - rm -rf junit.xml
+      - rm -rf site/
+      - fd --type directory --no-ignore __pycache__ --exec rm -rf
