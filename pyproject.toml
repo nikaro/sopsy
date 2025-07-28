@@ -48,6 +48,8 @@ build-backend = "hatchling.build"
 [tool.commitizen]
 version_provider = "pep621"
 update_changelog_on_bump = true
+annotated_tag = true
+gpg_sign = true
 
 [tool.hatch.metadata]
 allow-direct-references = true

@@ -65,7 +65,12 @@ tasks:
     deps: [build]
     env:
       UV_PUBLISH_TOKEN:
-        sh: op read "op://Work/PyPI/token"
+        sh: |-
+          if [ -n "${JOB_ID:-}" ]; then
+            cat ~/.pypi-sopsy
+          else
+            op read "op://Work/PyPI/token"
+          fi
     sources:
       - ./dist/*.whl
       - ./dist/*.tar.gz
