@@ -56,9 +56,9 @@ tasks:
     desc: Bump project version
     deps: [lint, test, build]
     preconditions:
-      - cz bump --dry-run --changelog
+      - uv run cz bump --dry-run --changelog
     cmds:
-      - cz bump --changelog
+      - uv run cz bump --changelog
 
   publish:
     desc: Publish project
