@@ -27,7 +27,7 @@ tasks:
     desc: Run linters
     aliases: [format]
     cmds:
-      - pre-commit run --all-files --verbose
+      - prek run --all-files --verbose
 
   test:
     desc: Run tests
