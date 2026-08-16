@@ -8,14 +8,15 @@ default_install_hook_types = [
 
 [[repos]]
 repo = "meta"
-hooks = [{ id = "check-hooks-apply" }, { id = "check-useless-excludes" }]
+hooks = [
+  { id = "check-hooks-apply" },
+  { id = "check-useless-excludes" },
+]
 
 [[repos]]
-repo = "https://github.com/pre-commit/pre-commit-hooks"
-rev = "v5.0.0"
+repo = "builtin"
 hooks = [
   { id = "check-added-large-files" },
-  { id = "check-ast" },
   { id = "check-merge-conflict" },
   { id = "detect-private-key" },
   { id = "end-of-file-fixer" },
@@ -24,37 +25,66 @@ hooks = [
 ]
 
 [[repos]]
-repo = "https://github.com/astral-sh/uv-pre-commit"
-rev = "0.10.1"
-hooks = [{ id = "uv-lock" }, { id = "uv-sync" }]
-
-[[repos]]
-repo = "https://github.com/commitizen-tools/commitizen"
-rev = "v4.8.3"
+repo = "local"
 hooks = [
-  { id = "commitizen" },
-  { id = "commitizen-branch", stages = ["post-commit"] }
+  {
+    id = "uv-lock",
+    name = "ensure uv.lock is up-to-date",
+    description = "Automatically run 'uv lock' on your project dependencies",
+    language = "system",
+    files = "^(uv\\.lock|pyproject\\.toml|uv\\.toml)$",
+    pass_filenames = false,
+    entry = "uv lock",
+    args = [],
+  },
+  {
+    id = "uv-sync",
+    name = "ensure environment is in sync with uv.lock",
+    description = "Automatically run 'uv sync' on your repository after a checkout, pull or rebase",
+    language = "system",
+    always_run = true,
+    pass_filenames = false,
+    stages = ["post-checkout", "post-merge", "post-rewrite"],
+    entry = "uv sync --no-active",
+    args = ["--locked"],
+  },
+  {
+    id = "prettier",
+    name = "format files with prettier",
+    description = "Formatting with prettier",
+    language = "system",
+    entry = "prettier --write --ignore-unknown",
+    args = [],
+  },
+  {
+    id = "ruff-check",
+    name = "run ruff check python linter",
+    description = "Run 'ruff check' for extremely fast Python linting",
+    language = "system",
+    types_or = ["python", "pyi"],
+    require_serial = true,
+    entry = "ruff check --force-exclude",
+    args = [],
+  },
+  {
+    id = "ruff-format",
+    name = "run ruff format python formatter",
+    description = "Run 'ruff format' for extremely fast Python formatting",
+    language = "system",
+    types_or = ["python", "pyi"],
+    require_serial = true,
+    entry = "ruff format --force-exclude",
+    args = [],
+  },
+  {
+    id = "zuban-check",
+    name = "run zuban type checking",
+    description = "Type checking with Zuban",
+    language = "system",
+    types_or = ["python", "pyi"],
+    pass_filenames = false,
+    require_serial = true,
+    entry = "zuban check",
+    args = [],
+  },
 ]
-
-[[repos]]
-repo = "https://github.com/rbubley/mirrors-prettier"
-rev = "v3.8.1"
-hooks = [{ id = "prettier" }]
-
-[[repos]]
-repo = "https://github.com/pre-commit/pygrep-hooks"
-rev = "v1.10.0"
-hooks = [
-  { id = "python-check-blanket-noqa" },
-  { id = "python-check-blanket-type-ignore" }
-]
-
-[[repos]]
-repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.12.2"
-hooks = [{ id = "ruff-check" }, { id = "ruff-format" }]
-
-[[repos]]
-repo = "https://github.com/pre-commit/mirrors-mypy"
-rev = "v1.17.0"
-hooks = [{ id = "mypy", additional_dependencies = ["types-pyyaml"] }]
