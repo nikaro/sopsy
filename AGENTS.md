@@ -2,11 +2,12 @@
 
 ## 1. Project Summary
 
-SOPSy is a simple Python wrapper around [SOPS](https://github.com/getsops/sops) for encrypting and managing secrets.
+SOPSy is a simple Python wrapper around [SOPS](https://github.com/getsops/sops)
+for encrypting and managing secrets.
 
 **High-Level Tech Stack:**
 
-- **Language:** Python 3.8+ (single version support with typing-extensions)
+- **Language:** Python 3.10+ (single version support with typing-extensions)
 - **Package Manager:** uv (with lockfile in `uv.lock`)
 - **Build:** uv build backend
 - **Linter/Formatter:** ruff (ALL rules except COM812, PEP257 docstrings)
@@ -18,7 +19,7 @@ SOPSy is a simple Python wrapper around [SOPS](https://github.com/getsops/sops) 
 
 ## 2. Context Map
 
-```
+```text
 sopsy/
 ├── src/sopsy/               # Source code
 │   ├── __init__.py          # Package init, exports Sops class
@@ -56,18 +57,26 @@ sopsy/
 
 ### Code Style
 
-- **Imports:** MUST start with `from __future__ import annotations`, then single-line imports with `force-single-line = true`
-- **Type Hints:** Required on all public functions, use modern syntax (`list[str]` not `List[str]`)
-- **Naming:** snake_case for functions/variables, PascalCase for classes, ALL_CAPS for constants
-- **Formatting:** ruff with ALL rules enabled except COM812, follow PEP257 docstrings
-- **Error Handling:** Use custom exceptions from `sopsy.errors`, prefer specific error types over generic ones
-- **Docstrings:** Required for all public functions, include examples and type info
-- **File Structure:** Keep related functionality in separate modules (errors.py, utils.py, sopsy.py)
+- **Imports:** MUST start with `from __future__ import annotations`, then
+  single-line imports with `force-single-line = true`
+- **Type Hints:** Required on all public functions, use modern syntax
+  (`list[str]` not `List[str]`)
+- **Naming:** snake_case for functions/variables, PascalCase for classes,
+  ALL_CAPS for constants
+- **Formatting:** ruff with ALL rules enabled except COM812, follow PEP257
+  docstrings
+- **Error Handling:** Use custom exceptions from `sopsy.errors`, prefer specific
+  error types over generic ones
+- **Docstrings:** Required for all public functions, include examples and type
+  info
+- **File Structure:** Keep related functionality in separate modules (errors.py,
+  utils.py, sopsy.py)
 
 ### Testing
 
 - **Location:** All tests in `tests/` directory
-- **Framework:** pytest with descriptive test names like `test_function_name_scenario()`
+- **Framework:** pytest with descriptive test names like
+  `test_function_name_scenario()`
 - **Coverage:** pytest-cov with term-missing and HTML reports in `htmlcov/`
 - **ruff per-file ignores for tests:** ANN401, INP001, S101, SLF001
 
@@ -81,6 +90,10 @@ _No learned preferences yet._
 
 This section is for you, the future agent.
 
-1. **Stale Map:** If you encounter a file or folder not listed in the "Context Map", update the map in this file.
-2. **New Norms:** If the user corrects you (e.g., "Don't use X, use Y"), add that rule to the "Local norms" section immediately so you don't make the mistake again.
-3. **Refinement:** If you find this file is too verbose, prune it. Keep it high-signal.
+1. **Stale Map:** If you encounter a file or folder not listed in the "Context
+   Map", update the map in this file.
+2. **New Norms:** If the user corrects you (e.g., "Don't use X, use Y"), add
+   that rule to the "Local norms" section immediately so you don't make the
+   mistake again.
+3. **Refinement:** If you find this file is too verbose, prune it. Keep it
+   high-signal.
