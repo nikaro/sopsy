@@ -56,9 +56,9 @@ tasks:
     desc: Bump project version
     deps: [lint, test, build]
     preconditions:
-      - uv run cz bump --dry-run --changelog
+      - semrel release --dry-run
     cmds:
-      - uv run cz bump --changelog
+      - semrel release
 
   publish:
     desc: Publish project
@@ -69,7 +69,7 @@ tasks:
           if [ -n "${JOB_ID:-}" ]; then
             cat ~/.pypi-sopsy
           else
-            op read "op://Work/PyPI/token"
+            op read "op://Private/PyPI/token"
           fi
     sources:
       - ./dist/*.whl

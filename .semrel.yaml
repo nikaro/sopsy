@@ -1,0 +1,13 @@
+# $schema: https://registry.semrel.io/schemas/core/v1.json
+# semrel configuration — https://semrel.io/guide/configuration/
+
+schemaVersion: 1
+
+branches:
+  - name: main
+
+tagPrefix: ""
+
+plugins:
+  - uses: generator-changelog-md
+  - uses: "@semrel/updater-python"

@@ -28,6 +28,15 @@ hooks = [
 repo = "local"
 hooks = [
   {
+    id = "semrel-commitlint",
+    name = "check commit message",
+    description = "Check whether the current commit message follows committing rules",
+    language = "system",
+    stages = ["commit-msg"],
+    entry = "sh -c 'semrel commitlint --stdin < \"$1\"' _",
+    args = [],
+  },
+  {
     id = "uv-lock",
     name = "ensure uv.lock is up-to-date",
     description = "Automatically run 'uv lock' on your project dependencies",
