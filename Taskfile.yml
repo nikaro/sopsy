@@ -69,7 +69,7 @@ tasks:
           if [ -n "${JOB_ID:-}" ]; then
             cat ~/.pypi-sopsy
           else
-            op read "op://Private/PyPI/token"
+            security find-generic-password -a nicolas -s nk-pypi-token -w
           fi
     sources:
       - ./dist/*.whl
