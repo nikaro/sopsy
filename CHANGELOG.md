@@ -1,3 +1,31 @@
+## 1.3.0 (2026-10-22)
+
+### Features
+
+* drop python 3.8 support
+
+### Bug Fixes
+
+* update dev dependencies
+
+### Other Changes
+
+* update lint command to use prek
+* adjust prek hooks stages
+* switch from commitizen to semrel
+* switch to zuban for type checking
+* switch to local hooks
+* run rumdl fmt
+* delete sourcehut build manifest
+* remove yaml configs
+* add AGENTS.md instructions
+* switch tp uv build backend
+* run commitizen through uv
+* rename prek config file
+* add commitizen dev deps
+* release on version tags
+* migrate from github to sourcehut
+
 ## 1.2.1 (2025-07-26)
 
 ### Fix
